@@ -39,8 +39,14 @@ class BinaryTree<T extends Comparable<T>> {
   //
   // STUDENTS MUST IMPLEMENT THIS METHOD!!!!
   public int size(){ // a method to return the number of elements in the tree
-    System.out.println("BinaryTree.size() method has not been implemented yet!!!!");
-    return -1;
+    return sizeRecursively(this.root);
+  }
+
+  // a private method to recursively count nodes in the tree
+  private int sizeRecursively(Node<T> root){
+    if(root == null)
+      return 0;
+    return 1 + sizeRecursively(root.left) + sizeRecursively(root.right);
   }
 
   // ********************************** height() **********************************
@@ -112,8 +118,43 @@ class BinaryTree<T extends Comparable<T>> {
   // STUDENTS MUST IMPLEMENT THIS METHOD!!!!
 
   public boolean find(T item){
-    System.out.println("BinaryTree.find() method has not been implemented yet!!!!");
-    return false;
+    return findRecursively(this.root, item);
+  }
+
+  // a private method to recursively search for an item in the BST
+  private boolean findRecursively(Node<T> root, T item){
+    if(root == null)
+      return false;
+
+    int r = item.compareTo(root.element);
+    if(r == 0)
+      return true;
+    if(r < 0)
+      return findRecursively(root.left, item);
+    return findRecursively(root.right, item);
+  }
+
+  // ********************************** getMax() **********************************
+
+  // this is a public method that delegates max search to a private, recursive method
+  public T getMax(){
+    return getMaxRecursively(this.root);
+  }
+
+  // a private method to recursively find the largest item in the BST
+  private T getMaxRecursively(Node<T> root){
+    if(root == null)
+      return null;
+    if(root.right == null)
+      return root.element;
+    return getMaxRecursively(root.right);
+  }
+
+  // ********************************** getMin() **********************************
+
+  // this is a public method that delegates min search to a private, recursive method
+  public T getMin(){
+    return getMinRecursively(this.root);
   }
 
   // ********************************** delete(T item) **********************************
@@ -158,12 +199,11 @@ class BinaryTree<T extends Comparable<T>> {
   }
 
   private T getMinRecursively(Node<T> root){
-    T item = null;
-    if(root.left==null)
-      item = root.element;
-    else
-      item = getMinRecursively(root.left);
-    return item;
+    if(root == null)
+      return null;
+    if(root.left == null)
+      return root.element;
+    return getMinRecursively(root.left);
   }
 }
 
@@ -187,6 +227,9 @@ public class assignment6 {
       System.out.println( "3: tree height");
       System.out.println( "4: display items");
       System.out.println( "5: delete item");
+      System.out.println( "6: tree max");
+      System.out.println( "7: tree min");
+      System.out.println( "8: tree size");
       System.out.println( "9: exit");
       ch = sc.nextInt();
 
@@ -214,6 +257,27 @@ public class assignment6 {
           System.out.println( "enter item to delete:");
           item = sc.nextInt(); 
           tree.delete(item);
+          break;
+        case 6:
+          {
+            Integer maxItem = tree.getMax();
+            if(maxItem == null)
+              System.out.println("The tree is empty ...! ");
+            else
+              System.out.println("The maximum value in the tree is: "+maxItem);
+          }
+          break;
+        case 7:
+          {
+            Integer minItem = tree.getMin();
+            if(minItem == null)
+              System.out.println("The tree is empty ...! ");
+            else
+              System.out.println("The minimum value in the tree is: "+minItem);
+          }
+          break;
+        case 8:
+          System.out.println("The size of the tree is: "+tree.size());
           break;
         case 9:
           quit = true;
